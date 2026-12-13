@@ -1,0 +1,26 @@
+name: Build Uyanik Windows Setup EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-win-exe:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
+      - name: Build web assets & NSIS Setup EXE
+        run: |
+          npm run build
+          npx electron-builder --win nsis --publish never
+      - name: Upload Windows Setup EXE
+        uses: actions/upload-artifact@v4
+        with:
+          name: uyanik-windows-setup-exe
+          path: release/*.exe
