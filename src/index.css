@@ -1,0 +1,128 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #190a38;
+    color: #18122b;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: contain;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.uyanik-cosmic-bg {
+  background:
+    radial-gradient(circle at 18% 22%, rgba(124, 77, 255, 0.32) 0%, transparent 44%),
+    radial-gradient(circle at 82% 18%, rgba(154, 108, 255, 0.24) 0%, transparent 40%),
+    radial-gradient(circle at 75% 82%, rgba(98, 46, 209, 0.34) 0%, transparent 48%),
+    linear-gradient(155deg, #210d47 0%, #371872 48%, #180836 100%);
+}
+
+.uyanik-screen-bg {
+  background:
+    radial-gradient(circle at 50% 0%, rgba(114, 65, 224, 0.42) 0%, transparent 55%),
+    linear-gradient(180deg, #2d1462 0%, #24104e 54%, #1c0b3e 100%);
+}
+
+/* Custom Range Slider matching the crisp Uyanık anxiety slider */
+input[type="range"].uyanik-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  outline: none;
+}
+
+input[type="range"].uyanik-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #4d22b3;
+  box-shadow: 0 3px 10px rgba(34, 12, 82, 0.28);
+  cursor: pointer;
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input[type="range"].uyanik-slider::-webkit-slider-thumb:hover,
+input[type="range"].uyanik-slider::-webkit-slider-thumb:active {
+  transform: scale(1.12);
+}
+
+input[type="range"].uyanik-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #ffffff;
+  border: 3px solid #4d22b3;
+  box-shadow: 0 3px 10px rgba(34, 12, 82, 0.28);
+  cursor: pointer;
+}
+
+.uyanik-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.uyanik-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.uyanik-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 9999px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111827 !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only-sheet {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    background: #ffffff !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+    border: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
